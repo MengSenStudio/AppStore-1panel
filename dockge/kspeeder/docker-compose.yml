@@ -9,7 +9,7 @@ services:
     - .env
     environment:
     - TZ=Asia/Shanghai
-    image: linkease/kspeeder:0.9.1
+    image: linkease/kspeeder:0.9.2
     labels:
       createdBy: Apps
     networks:
