@@ -4,7 +4,7 @@ networks:
 
 services:
   cups-web:
-    image: hanxi/cups-web:v0.2.29
+    image: hanxi/cups-web:v0.2.30
     container_name: ${CONTAINER_NAME}
     labels:
       createdBy: "Apps"
