@@ -9,7 +9,7 @@ services:
     - .env
     environment:
     - TZ=Asia/Shanghai
-    image: gotson/komga:1.30.2
+    image: gotson/komga:1.30.3
     labels:
       createdBy: Apps
     networks:
