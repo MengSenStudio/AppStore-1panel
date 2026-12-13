@@ -4,7 +4,7 @@ networks:
 
 services:
   hermes-webui:
-    image: ghcr.io/nesquena/hermes-webui:0.52.798
+    image: ghcr.io/nesquena/hermes-webui:0.52.799
     container_name: ${CONTAINER_NAME}
     labels:
       createdBy: "Apps"
