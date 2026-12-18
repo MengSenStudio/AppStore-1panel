@@ -9,7 +9,7 @@ services:
     - .env
     environment:
     - TZ=Asia/Shanghai
-    image: justarchi/archisteamfarm:7.0.1.2
+    image: justarchi/archisteamfarm:7.0.1.4
     labels:
       createdBy: Apps
     networks:
