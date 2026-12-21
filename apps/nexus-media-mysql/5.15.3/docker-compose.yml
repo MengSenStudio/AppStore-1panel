@@ -6,7 +6,7 @@ networks:
 
 services:
   frontend:
-    image: linyuan0213/nexus-media-web:5.14.3
+    image: linyuan0213/nexus-media-web:5.15.3
     container_name: ${CONTAINER_NAME}-web
     labels:
       createdBy: "Apps"
@@ -51,7 +51,7 @@ services:
       - UMASK=000
       - NEXUS_PORT=3000
       - NEXUS_MEDIA_DATA=/data
-      - DATABASE__TYPE=postgresql
+      - DATABASE__TYPE=mysql
       - DATABASE__HOST=${DB_HOSTNAME}
       - DATABASE__PORT=${DB_PORT}
       - DATABASE__USERNAME=${DB_USERNAME}
