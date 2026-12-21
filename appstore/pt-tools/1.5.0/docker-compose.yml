@@ -14,7 +14,7 @@ services:
     - PT_PORT=8080
     - PUID=1000
     - PGID=1000
-    image: sunerpy/pt-tools:v1.1.2
+    image: sunerpy/pt-tools:v1.5.0
     labels:
       createdBy: Apps
     networks:
