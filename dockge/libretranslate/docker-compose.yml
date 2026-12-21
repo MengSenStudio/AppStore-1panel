@@ -20,7 +20,7 @@ services:
       - CMD-SHELL
       - ./venv/bin/python scripts/healthcheck.py
       timeout: 4s
-    image: libretranslate/libretranslate:v1.9.6
+    image: libretranslate/libretranslate:v1.11.0
     labels:
       createdBy: Apps
     networks:
