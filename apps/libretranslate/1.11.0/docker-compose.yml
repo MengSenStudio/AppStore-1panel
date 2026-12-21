@@ -4,7 +4,7 @@ networks:
 
 services:
   libretranslate:
-    image: libretranslate/libretranslate:v1.9.6
+    image: libretranslate/libretranslate:v1.11.0
     container_name: ${CONTAINER_NAME}
     labels:
       createdBy: "Apps"
