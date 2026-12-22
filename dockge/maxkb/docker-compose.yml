@@ -7,7 +7,7 @@ services:
     env_file:
     - ./envs/global.env
     - .env
-    image: 1panel/maxkb:v2.9.2
+    image: 1panel/maxkb:v3.0.0
     labels:
       createdBy: Apps
     networks:
