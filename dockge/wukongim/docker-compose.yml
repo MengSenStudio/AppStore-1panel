@@ -9,7 +9,7 @@ services:
     - .env
     environment:
     - WK_MODE=release
-    image: wukongim/wukongim:v1.2.6
+    image: wukongim/wukongim:3.3.1
     labels:
       createdBy: Apps
     networks:
