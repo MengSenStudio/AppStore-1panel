@@ -1,0 +1,66 @@
+networks:
+  1panel-network:
+    external: true
+
+name: immich
+
+services:
+  immich-vectors:
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
+    container_name: pg-vectors-${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - ${PANEL_APP_PORT_DB:-5432}:5432
+    volumes:
+      - ${IMMICH_ROOT_PATH}/postgres/data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_DB: ${DB_DATABASE_NAME:-immich}
+      POSTGRES_INITDB_ARGS: '--data-checksums'
+
+  immich-server:
+    depends_on:
+      - immich-vectors
+    image: ghcr.io/immich-app/immich-server:v4.0.1
+    container_name: ${CONTAINER_NAME}
+    labels:
+      createdBy: "Apps"
+    restart: always
+    networks:
+      - 1panel-network
+    devices: &default_devices
+      - /dev/dri:/dev/dri
+      # - /dev/nvidia0:/dev/nvidia0
+      # - /dev/nvidiactl:/dev/nvidiactl
+      # - /dev/nvidia-modeset:/dev/nvidia-modeset
+      # - /dev/nvidia-nvswitchctl:/dev/nvidia-nvswitchctl
+      # - /dev/nvidia-uvm:/dev/nvidia-uvm
+      # - /dev/nvidia-uvm-tools:/dev/nvidia-uvm-tools
+      # - /dev/video11:/dev/video11
+    ports:
+      - ${PANEL_APP_PORT_HTTP}:2283
+    env_file:
+      - ${GLOBAL_ENV_FILE:-/etc/1panel/envs/global.env}
+      - ${ENV_FILE:-/etc/1panel/envs/default.env}
+    volumes:
+      - ${IMMICH_ROOT_PATH}/data/library:/data
+      - ${IMMICH_ROOT_PATH}/data/cache:/cache
+      - /etc/localtime:/etc/localtime:ro
+
+  immich-machine-learning:
+    image: ghcr.io/immich-app/immich-machine-learning:v4.0.1
+    container_name: machine-learning-${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    devices: *default_devices
+    ports:
+      - ${PANEL_APP_PORT_MACHINE_LEARNING}:3003
+    env_file:
+      - ${GLOBAL_ENV_FILE:-/etc/1panel/envs/global.env}
+      - ${ENV_FILE:-/etc/1panel/envs/default.env}
+    volumes:
+      - ${IMMICH_ROOT_PATH}/data/cache:/cache
