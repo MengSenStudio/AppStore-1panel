@@ -46,7 +46,7 @@ additionalProperties:
       required: true
       rule: paramPort
       type: number
-    - default: "immich-pg14-vectors"
+    - default: "immich-vectors"
       disabled: true
       envKey: DB_HOSTNAME
       labelZh: 数据库 主机地址
