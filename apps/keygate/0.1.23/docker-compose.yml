@@ -4,7 +4,7 @@ networks:
 
 services:
   keygate:
-    image: ghcr.io/tabloy/keygate:0.1.23
+    image: ghcr.io/tabloy/keygate:0.1.24
     container_name: ${CONTAINER_NAME}
     labels:
       createdBy: "Apps"
