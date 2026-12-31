@@ -10,7 +10,7 @@ services:
     environment:
     - TZ=Asia/Shanghai
     - TWIKOO_PORT=8080
-    image: imaegoo/twikoo:2.0.23
+    image: imaegoo/twikoo:2.0.24
     labels:
       createdBy: Apps
     networks:
