@@ -14,7 +14,7 @@ services:
     - verificationCodeTimeout=10
     - appname=casdoor
     - authState=casdoor
-    image: casbin/casdoor:v4.38.0
+    image: casbin/casdoor:v4.39.0
     labels:
       createdBy: Apps
     networks:
